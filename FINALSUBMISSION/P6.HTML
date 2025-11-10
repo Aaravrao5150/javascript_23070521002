@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>String & Regex Operations</title>
+  <style>
+    body {
+      font-family: "Poppins", sans-serif;
+      background: linear-gradient(135deg, #8EC5FC, #E0C3FC);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-start;
+      min-height: 100vh;
+      margin: 0;
+      padding-top: 40px;
+      color: #333;
+    }
+
+    h1 {
+      color: white;
+      text-shadow: 1px 1px 3px #00000080;
+      margin-bottom: 10px;
+    }
+
+    .container {
+      background: #ffffffd9;
+      border-radius: 20px;
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.2);
+      padding: 25px;
+      width: 450px;
+      text-align: center;
+    }
+
+    textarea, input {
+      width: 100%;
+      padding: 10px;
+      margin-top: 10px;
+      border-radius: 8px;
+      border: 1px solid #ccc;
+      font-size: 15px;
+      resize: none;
+    }
+
+    button {
+      background-color: #6a11cb;
+      color: white;
+      border: none;
+      padding: 10px;
+      margin-top: 10px;
+      border-radius: 8px;
+      width: 100%;
+      cursor: pointer;
+      transition: 0.3s;
+      font-weight: bold;
+    }
+
+    button:hover {
+      background-color: #2575fc;
+    }
+
+    .result {
+      margin-top: 20px;
+      background: #2575fc;
+      color: #fff;
+      padding: 15px;
+      border-radius: 10px;
+      text-align: left;
+      line-height: 1.6;
+      font-size: 14px;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.2);
+    }
+  </style>
+</head>
+<body>
+  <h1>🧠 String & Regex Operations</h1>
+
+  <div class="container">
+    <h3>Enter Paragraph</h3>
+    <textarea id="textInput" rows="4" placeholder="Type or paste your paragraph..."></textarea>
+    
+    <h3>Email Validation</h3>
+    <input type="text" id="emailInput" placeholder="Enter your email address">
+
+    <button onclick="analyzeText()">Analyze Text</button>
+
+    <div class="result" id="output"></div>
+  </div>
+
+  <script>
+    function analyzeText() {
+      const text = document.getElementById("textInput").value.trim();
+      const email = document.getElementById("emailInput").value.trim();
+      const output = document.getElementById("output");
+
+      try {
+        if (!text) throw new Error("Please enter a paragraph to analyze.");
+
+        // Count vowels using match() with regex
+        const vowels = text.match(/[aeiouAEIOU]/g);
+        const vowelCount = vowels ? vowels.length : 0;
+
+        // Reverse the paragraph using split(), reverse(), join()
+        const reversed = text.split("").reverse().join("");
+
+        // Find first occurrence of word “the”
+        const theIndex = text.toLowerCase().indexOf("the");
+
+        // Replace all spaces with dashes
+        const replaced = text.replace(/\s+/g, "-");
+
+        // Validate email
+        const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+        const isValidEmail = emailPattern.test(email);
+
+        // Extract domain from email using match()
+        const domain = email.match(/@([^\s@]+)/);
+        const domainName = domain ? domain[1] : "N/A";
+
+        output.innerHTML = `
+          <b>Original Text:</b> ${text}<br><br>
+          <b>Total Vowels:</b> ${vowelCount}<br>
+          <b>First 'the' found at index:</b> ${theIndex >= 0 ? theIndex : "Not Found"}<br>
+          <b>Text with Dashes:</b> ${replaced}<br>
+          <b>Reversed Paragraph:</b> ${reversed}<br><br>
+          <b>Email Entered:</b> ${email || "None"}<br>
+          <b>Email Valid:</b> ${isValidEmail ? "✅ Yes" : "❌ No"}<br>
+          <b>Email Domain:</b> ${domainName}
+        `;
+      } catch (error) {
+        alert(error.message);
+      }
+    }
+  </script>
+</body>
+</html>

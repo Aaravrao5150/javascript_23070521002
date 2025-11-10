@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Theme & Preference Saver</title>
+  <style>
+    body {
+      font-family: "Poppins", sans-serif;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      height: 100vh;
+      transition: background 0.4s, color 0.4s;
+    }
+
+    h1 {
+      text-shadow: 1px 1px 3px #00000040;
+    }
+
+    .container {
+      background: #ffffffd9;
+      border-radius: 20px;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.2);
+      padding: 30px;
+      width: 400px;
+      text-align: center;
+      transition: background 0.4s, color 0.4s;
+    }
+
+    input {
+      width: 100%;
+      padding: 10px;
+      border-radius: 8px;
+      border: 1px solid #ccc;
+      font-size: 15px;
+      margin-bottom: 10px;
+      outline: none;
+    }
+
+    button {
+      background-color: #6a11cb;
+      color: white;
+      border: none;
+      padding: 10px;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: 0.3s;
+      font-weight: bold;
+      width: 100%;
+      margin-top: 5px;
+    }
+
+    button:hover {
+      background-color: #2575fc;
+    }
+
+    .theme-toggle {
+      margin-top: 15px;
+      background-color: #222;
+      color: #fff;
+    }
+
+    .dark-mode {
+      background: #1a1a1a;
+      color: #fff;
+    }
+
+    .dark-mode .container {
+      background: #2c2c2c;
+      color: #fff;
+    }
+
+    .info {
+      margin-top: 10px;
+      font-size: 14px;
+      opacity: 0.9;
+    }
+  </style>
+</head>
+<body>
+  <h1>⚙️ Theme & Preference Saver</h1>
+
+  <div class="container">
+    <h3>Session Greeting</h3>
+    <input type="text" id="nameInput" placeholder="Enter your name...">
+    <button onclick="saveName()">Save Name</button>
+    <p id="greeting" class="info"></p>
+
+    <hr style="margin:20px 0; border:1px solid #ccc;">
+
+    <h3>Theme Switcher</h3>
+    <button class="theme-toggle" onclick="toggleTheme()">🌗 Toggle Theme</button>
+    <p class="info">Your theme preference is saved even after reload!</p>
+  </div>
+
+  <script>
+    const nameInput = document.getElementById("nameInput");
+    const greeting = document.getElementById("greeting");
+
+    // Load session name (sessionStorage)
+    window.onload = function() {
+      const savedName = sessionStorage.getItem("userName");
+      const savedTheme = localStorage.getItem("theme");
+
+      if (savedName) {
+        greeting.textContent = `Welcome back, ${savedName}! 👋`;
+      }
+
+      if (savedTheme === "dark") {
+        document.body.classList.add("dark-mode");
+      }
+    };
+
+    // Save name to sessionStorage
+    function saveName() {
+      const name = nameInput.value.trim();
+      if (name === "") {
+        alert("Please enter your name.");
+        return;
+      }
+      sessionStorage.setItem("userName", name);
+      greeting.textContent = `Welcome, ${name}! 👋`;
+      nameInput.value = "";
+    }
+
+    // Toggle theme and persist via localStorage
+    function toggleTheme() {
+      document.body.classList.toggle("dark-mode");
+      const currentTheme = document.body.classList.contains("dark-mode") ? "dark" : "light";
+      localStorage.setItem("theme", currentTheme);
+    }
+  </script>
+</body>
+</html>

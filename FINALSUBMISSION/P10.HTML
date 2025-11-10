@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>JSON Handling and Mini API Mock</title>
+<style>
+  body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: linear-gradient(120deg, #667eea, #764ba2);
+    color: #fff;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    min-height: 100vh;
+    padding: 30px;
+  }
+  h1 {
+    margin-bottom: 20px;
+    text-shadow: 2px 2px 5px rgba(0,0,0,0.3);
+  }
+  input {
+    padding: 10px;
+    border-radius: 5px;
+    border: none;
+    width: 250px;
+    margin-bottom: 20px;
+    font-size: 16px;
+  }
+  table {
+    width: 80%;
+    border-collapse: collapse;
+    background-color: rgba(255, 255, 255, 0.15);
+    border-radius: 10px;
+    overflow: hidden;
+    box-shadow: 0px 4px 20px rgba(0,0,0,0.2);
+  }
+  th, td {
+    padding: 15px;
+    text-align: center;
+  }
+  th {
+    background-color: rgba(255, 255, 255, 0.25);
+    color: #fff;
+  }
+  tr:nth-child(even) {
+    background-color: rgba(255, 255, 255, 0.1);
+  }
+  tr:hover {
+    background-color: rgba(255, 255, 255, 0.3);
+    cursor: pointer;
+  }
+</style>
+</head>
+<body>
+
+<h1>Student Records Viewer</h1>
+<input type="text" id="search" placeholder="Search by name or subject...">
+
+<table id="studentTable">
+  <thead>
+    <tr>
+      <th>ID</th>
+      <th>Name</th>
+      <th>Subject</th>
+      <th>Marks</th>
+      <th>Status</th>
+    </tr>
+  </thead>
+  <tbody id="tableBody">
+    <tr><td colspan="5">Loading data...</td></tr>
+  </tbody>
+</table>
+
+<script>
+  const mockData = [
+    { id: 1, name: "Aarav Singh", subject: "Mathematics", marks: 85 },
+    { id: 2, name: "Isha Verma", subject: "Science", marks: 92 },
+    { id: 3, name: "Kabir Rao", subject: "History", marks: 76 },
+    { id: 4, name: "Mira Kapoor", subject: "Geography", marks: 88 },
+    { id: 5, name: "Rahul Nair", subject: "English", marks: 67 }
+  ];
+
+  function loadStudents() {
+    // Simulating API fetch delay using setTimeout
+    setTimeout(() => {
+      displayData(mockData);
+    }, 1000);
+  }
+
+  function displayData(data) {
+    const tbody = document.getElementById("tableBody");
+    tbody.innerHTML = "";
+
+    data.forEach(student => {
+      const row = document.createElement("tr");
+      const status = student.marks >= 75 ? "Pass" : "Fail";
+
+      row.innerHTML = `
+        <td>${student.id}</td>
+        <td>${student.name}</td>
+        <td>${student.subject}</td>
+        <td>${student.marks}</td>
+        <td style="color:${status === 'Pass' ? 'limegreen' : 'red'}">${status}</td>
+      `;
+      tbody.appendChild(row);
+    });
+  }
+
+  document.getElementById("search").addEventListener("input", e => {
+    const value = e.target.value.toLowerCase();
+    const filtered = mockData.filter(
+      s => s.name.toLowerCase().includes(value) || s.subject.toLowerCase().includes(value)
+    );
+    displayData(filtered);
+  });
+
+  loadStudents();
+</script>
+
+</body>
+</html>

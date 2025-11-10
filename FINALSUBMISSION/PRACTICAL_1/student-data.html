@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Student Data</title>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto:wght@500&display=swap">
+  <style>
+    body {
+      background-color: #000;
+      font-family: 'Roboto', sans-serif;
+      color: #fff;
+      margin: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      min-height: 100vh;
+      padding: 20px;
+    }
+
+    .banner {
+      width: 100%;
+      max-height: 200px;
+      object-fit: cover;
+    }
+
+    h2 {
+      color: #ff0000;
+      text-align: center;
+      margin: 20px 0;
+    }
+
+    table {
+      width: 80%;
+      border-collapse: collapse;
+      background-color: #111;
+      border: 2px solid #ff0000;
+      border-radius: 6px;
+      box-shadow: 0 0 15px #ff0000;
+    }
+
+    th, td {
+      padding: 12px;
+      text-align: left;
+      border-bottom: 1px solid #ff0000;
+    }
+
+    th {
+      background-color: #222;
+      color: #ff0000;
+      font-weight: bold;
+    }
+
+    td {
+      color: #fff;
+    }
+
+    .button-container {
+      margin: 20px;
+      display: flex;
+      gap: 20px;
+    }
+
+    button {
+      padding: 12px 24px;
+      background-color: #ff0000;
+      color: #fff;
+      border: none;
+      border-radius: 6px;
+      font-weight: bold;
+      font-size: 16px;
+      cursor: pointer;
+      transition: background-color 0.3s ease;
+    }
+
+    button:hover {
+      background-color: #cc0000;
+    }
+  </style>
+</head>
+<body>
+  <img src="https://sitnagpur.edu.in/images/logo.svg" alt="SIT Nagpur Banner" class="banner">
+  <h2>Student Biodata</h2>
+  <table id="studentTable">
+    <thead>
+      <tr>
+        <th>Full Name</th>
+        <th>Email</th>
+        <th>Date of Birth</th>
+        <th>Gender</th>
+        <th>Course</th>
+        <th>CGPA</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>Aarav Sharma</td>
+        <td>aarav.sharma@example.com</td>
+        <td>2000-04-12</td>
+        <td>Male</td>
+        <td>CS</td>
+        <td>8.7</td>
+      </tr>
+      <tr>
+        <td>Priya Patel</td>
+        <td>priya.patel@example.com</td>
+        <td>1999-11-25</td>
+        <td>Female</td>
+        <td>BA</td>
+        <td>7.9</td>
+      </tr>
+      <tr>
+        <td>Rohan Gupta</td>
+        <td>rohan.gupta@example.com</td>
+        <td>2001-07-03</td>
+        <td>Male</td>
+        <td>GD</td>
+        <td>8.2</td>
+      </tr>
+      <tr>
+        <td>Ananya Singh</td>
+        <td>ananya.singh@example.com</td>
+        <td>2000-09-15</td>
+        <td>Female</td>
+        <td>ENG</td>
+        <td>9.1</td>
+      </tr>
+      <tr>
+        <td>Vihaan Kumar</td>
+        <td>vihaan.kumar@example.com</td>
+        <td>1998-12-30</td>
+        <td>Male</td>
+        <td>CS</td>
+        <td>8.5</td>
+      </tr>
+      <tr>
+        <td>Kavya Reddy</td>
+        <td>kavya.reddy@example.com</td>
+        <td>2001-02-17</td>
+        <td>Female</td>
+        <td>BA</td>
+        <td>7.8</td>
+      </tr>
+      <tr>
+        <td>Arjun Mehta</td>
+        <td>arjun.mehta@example.com</td>
+        <td>1999-06-22</td>
+        <td>Male</td>
+        <td>GD</td>
+        <td>8.0</td>
+      </tr>
+      <tr>
+        <td>Saanvi Nair</td>
+        <td>saanvi.nair@example.com</td>
+        <td>2000-03-08</td>
+        <td>Female</td>
+        <td>ENG</td>
+        <td>9.3</td>
+      </tr>
+      <tr>
+        <td>Aditya Joshi</td>
+        <td>aditya.joshi@example.com</td>
+        <td>2001-10-05</td>
+        <td>Male</td>
+        <td>CS</td>
+        <td>8.9</td>
+      </tr>
+      <tr>
+        <td>Isha Desai</td>
+        <td>isha.desai@example.com</td>
+        <td>1999-01-19</td>
+        <td>Female</td>
+        <td>BA</td>
+        <td>8.4</td>
+      </tr>
+    </tbody>
+  </table>
+  <div class="button-container">
+    <button onclick="window.location.href='welcome.html'">Back to Welcome</button>
+  </div>
+</body>
+</html>

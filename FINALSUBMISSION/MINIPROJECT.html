@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Digital Business Card Generator</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;500;600&family=Roboto:wght@400;700&family=Montserrat:wght@400;700&family=Lato:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  body {
+    font-family: 'Poppins', sans-serif;
+    background: linear-gradient(135deg, #0f0c29, #302b63, #24243e);
+    color: #fff;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    min-height: 100vh;
+  }
+
+  h1 {
+    margin-top: 30px;
+    font-weight: 600;
+    text-shadow: 0 3px 8px rgba(0,0,0,0.4);
+    letter-spacing: 1px;
+  }
+
+  .container {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 30px;
+    margin: 30px;
+    width: 90%;
+  }
+
+  .form-section, .preview-section {
+    background: rgba(255, 255, 255, 0.08);
+    border-radius: 20px;
+    padding: 25px;
+    backdrop-filter: blur(12px);
+    box-shadow: 0 10px 25px rgba(0,0,0,0.3);
+  }
+
+  .form-section {
+    flex: 1 1 350px;
+    max-width: 400px;
+  }
+
+  .form-section label {
+    font-weight: 500;
+    display: block;
+    margin-top: 12px;
+  }
+
+  .form-section input, select {
+    width: 100%;
+    padding: 10px;
+    margin: 8px 0;
+    border: none;
+    border-radius: 8px;
+    font-size: 14px;
+  }
+
+  .form-section input[type="color"] {
+    height: 40px;
+    cursor: pointer;
+  }
+
+  .preview-section {
+    flex: 1 1 400px;
+    text-align: center;
+    position: relative;
+  }
+
+  .card {
+    width: 360px;
+    height: 220px;
+    margin: auto;
+    border-radius: 20px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding: 25px;
+    box-shadow: 0 8px 30px rgba(0,0,0,0.5);
+    transition: all 0.4s ease;
+    background: linear-gradient(135deg, #1e3c72, #2a5298);
+  }
+
+  .card:hover {
+    transform: scale(1.05);
+  }
+
+  .card h2 {
+    font-size: 22px;
+    margin-bottom: 5px;
+  }
+
+  .card h4 {
+    font-size: 16px;
+    margin-top: 0;
+    opacity: 0.85;
+  }
+
+  .contact-info {
+    font-size: 14px;
+    line-height: 1.6;
+  }
+
+  .download-btn {
+    background: linear-gradient(135deg, #00C9FF, #92FE9D);
+    border: none;
+    color: #000;
+    font-weight: 600;
+    padding: 10px 20px;
+    margin-top: 20px;
+    border-radius: 10px;
+    cursor: pointer;
+    transition: 0.3s;
+  }
+
+  .download-btn:hover {
+    transform: scale(1.05);
+    background: linear-gradient(135deg, #92FE9D, #00C9FF);
+  }
+
+  footer {
+    margin-top: auto;
+    padding: 15px;
+    color: #ccc;
+    font-size: 14px;
+  }
+</style>
+</head>
+<body>
+
+<h1>Digital Business Card Generator</h1>
+<div class="container">
+  <div class="form-section">
+    <label for="name">Full Name:</label>
+    <input type="text" id="name" placeholder="John Doe" oninput="updateCard()">
+
+    <label for="title">Job Title:</label>
+    <input type="text" id="title" placeholder="Software Engineer" oninput="updateCard()">
+
+    <label for="company">Company:</label>
+    <input type="text" id="company" placeholder="TechNova Inc." oninput="updateCard()">
+
+    <label for="email">Email:</label>
+    <input type="email" id="email" placeholder="johndoe@email.com" oninput="updateCard()">
+
+    <label for="phone">Phone:</label>
+    <input type="text" id="phone" placeholder="+91 98765 43210" oninput="updateCard()">
+
+    <label for="website">Website:</label>
+    <input type="text" id="website" placeholder="www.johndoe.com" oninput="updateCard()">
+
+    <label for="bgColor">Card Background Color:</label>
+    <input type="color" id="bgColor" value="#1e3c72" onchange="updateStyle()">
+
+    <label for="textColor">Text Color:</label>
+    <input type="color" id="textColor" value="#ffffff" onchange="updateStyle()">
+
+    <label for="fontSelect">Font Style:</label>
+    <select id="fontSelect" onchange="updateStyle()">
+      <option value="'Poppins', sans-serif">Poppins</option>
+      <option value="'Roboto', sans-serif">Roboto</option>
+      <option value="'Montserrat', sans-serif">Montserrat</option>
+      <option value="'Lato', sans-serif">Lato</option>
+    </select>
+
+    <button class="download-btn" onclick="downloadCard()">Download Card</button>
+  </div>
+
+  <div class="preview-section">
+    <div id="cardPreview" class="card">
+      <div>
+        <h2 id="cardName">John Doe</h2>
+        <h4 id="cardTitle">Software Engineer</h4>
+        <p id="cardCompany">TechNova Inc.</p>
+      </div>
+      <div class="contact-info">
+        <p id="cardEmail">📧 johndoe@email.com</p>
+        <p id="cardPhone">📞 +91 98765 43210</p>
+        <p id="cardWebsite">🌐 www.johndoe.com</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<footer>© 2025 Digital Business Card Generator</footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+<script>
+  function updateCard() {
+    document.getElementById('cardName').innerText = document.getElementById('name').value || "John Doe";
+    document.getElementById('cardTitle').innerText = document.getElementById('title').value || "Software Engineer";
+    document.getElementById('cardCompany').innerText = document.getElementById('company').value || "TechNova Inc.";
+    document.getElementById('cardEmail').innerText = "📧 " + (document.getElementById('email').value || "johndoe@email.com");
+    document.getElementById('cardPhone').innerText = "📞 " + (document.getElementById('phone').value || "+91 98765 43210");
+    document.getElementById('cardWebsite').innerText = "🌐 " + (document.getElementById('website').value || "www.johndoe.com");
+  }
+
+  function updateStyle() {
+    const bg = document.getElementById('bgColor').value;
+    const text = document.getElementById('textColor').value;
+    const font = document.getElementById('fontSelect').value;
+
+    const card = document.getElementById('cardPreview');
+    card.style.background = bg;
+    card.style.color = text;
+    card.style.fontFamily = font;
+  }
+
+  function downloadCard() {
+    const card = document.getElementById("cardPreview");
+    html2canvas(card, { scale: 3 }).then(canvas => {
+      const link = document.createElement('a');
+      link.download = 'Digital_Business_Card.png';
+      link.href = canvas.toDataURL("image/png");
+      link.click();
+    });
+  }
+</script>
+
+</body>
+</html>

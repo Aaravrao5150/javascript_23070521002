@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Gym Admission Form</title>
+  <style>
+    body {
+      font-family: "Poppins", sans-serif;
+      background: linear-gradient(135deg, #F6D365, #FDA085);
+      margin: 0;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      min-height: 100vh;
+      color: #333;
+    }
+
+    h1 {
+      margin-top: 40px;
+      color: white;
+      text-shadow: 1px 1px 3px #00000060;
+    }
+
+    .container {
+      background: #ffffffd9;
+      border-radius: 20px;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.2);
+      padding: 30px;
+      margin-top: 20px;
+      width: 420px;
+      text-align: center;
+    }
+
+    form {
+      display: flex;
+      flex-direction: column;
+    }
+
+    input, select {
+      width: 100%;
+      padding: 10px;
+      border-radius: 8px;
+      border: 1px solid #ccc;
+      font-size: 15px;
+      margin-bottom: 5px;
+      transition: border-color 0.3s;
+    }
+
+    input:focus {
+      border-color: #2575fc;
+      outline: none;
+    }
+
+    button {
+      background-color: #6a11cb;
+      color: white;
+      border: none;
+      padding: 10px;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: 0.3s;
+      font-weight: bold;
+      width: 100%;
+      margin-top: 10px;
+    }
+
+    button:hover {
+      background-color: #2575fc;
+    }
+
+    .error {
+      color: #e63946;
+      font-size: 13px;
+      text-align: left;
+      margin-bottom: 8px;
+      height: 16px;
+    }
+
+    .success {
+      background: #2575fc;
+      color: #fff;
+      border-radius: 10px;
+      margin-top: 15px;
+      padding: 10px;
+      display: none;
+      font-weight: bold;
+    }
+  </style>
+</head>
+<body>
+  <h1>💪 Gym Admission Form</h1>
+
+  <div class="container">
+    <form id="gymForm" onsubmit="return validateForm()">
+      <label for="name"><b>Name:</b></label>
+      <input type="text" id="name" onblur="validateName()">
+      <div id="nameError" class="error"></div>
+
+      <label for="email"><b>Email:</b></label>
+      <input type="email" id="email" onblur="validateEmail()">
+      <div id="emailError" class="error"></div>
+
+      <label for="age"><b>Age:</b></label>
+      <input type="number" id="age" onchange="validateAge()">
+      <div id="ageError" class="error"></div>
+
+      <label for="plan"><b>Membership Plan:</b></label>
+      <select id="plan" onchange="planSelected()">
+        <option value="">-- Select Plan --</option>
+        <option value="monthly">Monthly</option>
+        <option value="quarterly">Quarterly</option>
+        <option value="yearly">Yearly</option>
+      </select>
+      <div id="planError" class="error"></div>
+
+      <button type="submit">Submit</button>
+    </form>
+
+    <div id="successMsg" class="success">Form submitted successfully! 🏋️</div>
+  </div>
+
+  <script>
+    const nameField = document.getElementById("name");
+    const emailField = document.getElementById("email");
+    const ageField = document.getElementById("age");
+    const planField = document.getElementById("plan");
+
+    function validateName() {
+      const nameError = document.getElementById("nameError");
+      const nameValue = nameField.value.trim();
+
+      if (nameValue === "") {
+        nameError.textContent = "Name is required.";
+        return false;
+      } else if (!/^[a-zA-Z\s]+$/.test(nameValue)) {
+        nameError.textContent = "Name should contain only letters.";
+        return false;
+      } else {
+        nameError.textContent = "";
+        return true;
+      }
+    }
+
+    function validateEmail() {
+      const emailError = document.getElementById("emailError");
+      const emailValue = emailField.value.trim();
+      const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+      if (emailValue === "") {
+        emailError.textContent = "Email is required.";
+        return false;
+      } else if (!emailPattern.test(emailValue)) {
+        emailError.textContent = "Enter a valid email address.";
+        return false;
+      } else {
+        emailError.textContent = "";
+        return true;
+      }
+    }
+
+    function validateAge() {
+      const ageError = document.getElementById("ageError");
+      const ageValue = parseInt(ageField.value);
+
+      if (!ageValue) {
+        ageError.textContent = "Age is required.";
+        return false;
+      } else if (ageValue < 16 || ageValue > 65) {
+        ageError.textContent = "Age must be between 16 and 65.";
+        return false;
+      } else {
+        ageError.textContent = "";
+        return true;
+      }
+    }
+
+    function planSelected() {
+      const planError = document.getElementById("planError");
+      if (planField.value === "") {
+        planError.textContent = "Please select a plan.";
+        return false;
+      } else {
+        planError.textContent = "";
+        return true;
+      }
+    }
+
+    function validateForm() {
+      const validName = validateName();
+      const validEmail = validateEmail();
+      const validAge = validateAge();
+      const validPlan = planSelected();
+
+      if (validName && validEmail && validAge && validPlan) {
+        document.getElementById("successMsg").style.display = "block";
+        return false; // prevent actual submission for demo
+      } else {
+        document.getElementById("successMsg").style.display = "none";
+        return false;
+      }
+    }
+  </script>
+</body>
+</html>

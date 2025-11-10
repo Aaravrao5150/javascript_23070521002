@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Dynamic To-Do List</title>
+  <style>
+    body {
+      font-family: "Poppins", sans-serif;
+      background: linear-gradient(135deg, #FF9A9E, #FAD0C4);
+      margin: 0;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      min-height: 100vh;
+      color: #333;
+    }
+
+    h1 {
+      margin-top: 40px;
+      color: white;
+      text-shadow: 1px 1px 3px #00000060;
+    }
+
+    .container {
+      background: #ffffffd9;
+      border-radius: 20px;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.2);
+      padding: 30px;
+      margin-top: 20px;
+      width: 400px;
+      text-align: center;
+    }
+
+    input {
+      width: 100%;
+      padding: 10px;
+      border-radius: 8px;
+      border: 1px solid #ccc;
+      font-size: 15px;
+      outline: none;
+      margin-bottom: 10px;
+    }
+
+    button {
+      background-color: #6a11cb;
+      color: white;
+      border: none;
+      padding: 10px;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: 0.3s;
+      font-weight: bold;
+      width: 100%;
+      margin-top: 5px;
+    }
+
+    button:hover {
+      background-color: #2575fc;
+    }
+
+    ul {
+      list-style: none;
+      padding: 0;
+      margin-top: 20px;
+      text-align: left;
+    }
+
+    li {
+      background: #f7f7f7;
+      border-radius: 10px;
+      padding: 10px;
+      margin-bottom: 8px;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .actions button {
+      background: none;
+      border: none;
+      cursor: pointer;
+      font-size: 14px;
+      margin-left: 8px;
+      padding: 5px 8px;
+      border-radius: 6px;
+      transition: 0.2s;
+    }
+
+    .edit {
+      color: #2575fc;
+    }
+
+    .delete {
+      color: #e63946;
+    }
+
+    .edit:hover {
+      background-color: #dce8ff;
+    }
+
+    .delete:hover {
+      background-color: #ffe1e1;
+    }
+  </style>
+</head>
+<body>
+  <h1>📝 To-Do List</h1>
+
+  <div class="container">
+    <input type="text" id="taskInput" placeholder="Enter your task here...">
+    <button id="addBtn">Add Task</button>
+
+    <ul id="taskList"></ul>
+  </div>
+
+  <script>
+    const taskInput = document.getElementById("taskInput");
+    const addBtn = document.getElementById("addBtn");
+    const taskList = document.getElementById("taskList");
+
+    // Add task event
+    addBtn.addEventListener("click", () => {
+      const taskText = taskInput.value.trim();
+      if (taskText === "") {
+        alert("Please enter a task!");
+        return;
+      }
+
+      createTask(taskText);
+      taskInput.value = "";
+    });
+
+    // Create and append new task
+    function createTask(text) {
+      const li = document.createElement("li");
+      const span = document.createElement("span");
+      span.textContent = text;
+      li.appendChild(span);
+
+      // Actions container
+      const actions = document.createElement("div");
+      actions.classList.add("actions");
+
+      // Edit button
+      const editBtn = document.createElement("button");
+      editBtn.textContent = "✏️";
+      editBtn.classList.add("edit");
+      editBtn.onclick = () => editTask(span);
+
+      // Delete button
+      const deleteBtn = document.createElement("button");
+      deleteBtn.textContent = "🗑️";
+      deleteBtn.classList.add("delete");
+      deleteBtn.onclick = () => li.remove();
+
+      actions.appendChild(editBtn);
+      actions.appendChild(deleteBtn);
+      li.appendChild(actions);
+
+      taskList.appendChild(li);
+    }
+
+    // Edit existing task
+    function editTask(span) {
+      const newText = prompt("Edit your task:", span.textContent);
+      if (newText !== null && newText.trim() !== "") {
+        span.textContent = newText.trim();
+      }
+    }
+  </script>
+</body>
+</html>

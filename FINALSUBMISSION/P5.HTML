@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Cart Total Calculator</title>
+  <style>
+    body {
+      font-family: "Poppins", sans-serif;
+      background: linear-gradient(135deg, #74ebd5, #ACB6E5);
+      margin: 0;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      min-height: 100vh;
+      color: #333;
+    }
+
+    h1 {
+      margin-top: 40px;
+      color: #fff;
+      text-shadow: 1px 1px 3px #00000060;
+    }
+
+    .container {
+      background: #ffffffd9;
+      border-radius: 20px;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.2);
+      padding: 30px;
+      margin-top: 20px;
+      width: 400px;
+      text-align: center;
+    }
+
+    input, button, select {
+      width: 100%;
+      padding: 10px;
+      margin-top: 10px;
+      border-radius: 8px;
+      border: 1px solid #ccc;
+      font-size: 15px;
+      outline: none;
+      transition: 0.3s;
+    }
+
+    button {
+      background-color: #6a11cb;
+      color: white;
+      border: none;
+      cursor: pointer;
+      font-weight: bold;
+    }
+
+    button:hover {
+      background-color: #2575fc;
+    }
+
+    ul {
+      list-style: none;
+      padding: 0;
+      margin-top: 15px;
+      text-align: left;
+    }
+
+    li {
+      background: #f7f7f7;
+      border-radius: 10px;
+      padding: 10px;
+      margin-bottom: 8px;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+      display: flex;
+      justify-content: space-between;
+    }
+
+    .result {
+      background: #2575fc;
+      color: #fff;
+      padding: 10px;
+      border-radius: 10px;
+      margin-top: 20px;
+      font-weight: bold;
+    }
+  </style>
+</head>
+<body>
+  <h1>🛒 Cart Total Calculator</h1>
+
+  <div class="container">
+    <h3>Add Product to Cart</h3>
+    <input type="text" id="name" placeholder="Product Name">
+    <input type="number" id="price" placeholder="Price (₹)">
+    <input type="number" id="quantity" placeholder="Quantity">
+    <button onclick="addProduct()">Add to Cart</button>
+
+    <ul id="cartList"></ul>
+    <div class="result" id="totalDisplay">Total: ₹0</div>
+  </div>
+
+  <script>
+    let cart = [];
+
+    // Add product to cart
+    function addProduct() {
+      const name = document.getElementById("name").value.trim();
+      const price = parseFloat(document.getElementById("price").value);
+      const quantity = parseInt(document.getElementById("quantity").value);
+
+      try {
+        if (!name || isNaN(price) || isNaN(quantity) || price <= 0 || quantity <= 0) {
+          throw new Error("Please enter valid product details.");
+        }
+
+        // Create product object
+        const product = { name, price, quantity };
+        cart.push(product);
+
+        updateCart();
+        clearInputs();
+      } catch (error) {
+        alert(error.message);
+      }
+    }
+
+    // Clear input fields
+    function clearInputs() {
+      document.getElementById("name").value = "";
+      document.getElementById("price").value = "";
+      document.getElementById("quantity").value = "";
+    }
+
+    // Update Cart UI and calculate total
+    function updateCart() {
+      const list = document.getElementById("cartList");
+      list.innerHTML = "";
+
+      // Display items
+      cart.forEach((item, index) => {
+        const li = document.createElement("li");
+        li.innerHTML = `${item.name} (x${item.quantity}) - ₹${item.price * item.quantity}
+        <button style="padding:4px 8px;background:#e63946;color:#fff;border:none;border-radius:5px;cursor:pointer" onclick="removeItem(${index})">X</button>`;
+        list.appendChild(li);
+      });
+
+      // Filter products above ₹100
+      const eligibleForDiscount = cart.filter(p => p.price * p.quantity > 1000);
+
+      // Calculate total using reduce
+      const total = cart.reduce((sum, item) => sum + item.price * item.quantity, 0);
+
+      // Apply 10% discount if any item > ₹1000
+      const discountedTotal = eligibleForDiscount.length > 0 ? total * 0.9 : total;
+
+      document.getElementById("totalDisplay").innerText =
+        `Total: ₹${discountedTotal.toFixed(2)} ${eligibleForDiscount.length > 0 ? "(10% discount applied!)" : ""}`;
+    }
+
+    // Remove product from cart
+    function removeItem(index) {
+      cart.splice(index, 1);
+      updateCart();
+    }
+  </script>
+</body>
+</html>

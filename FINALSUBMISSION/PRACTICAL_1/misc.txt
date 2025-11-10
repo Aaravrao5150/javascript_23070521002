@@ -1,0 +1,4 @@
+extensions to install
+
+1) Live server
+2)auto close tag

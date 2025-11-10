@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Timers and Dynamic UI</title>
+<style>
+  body {
+    font-family: "Poppins", sans-serif;
+    background: linear-gradient(135deg, #00c6ff, #0072ff);
+    color: #fff;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 40px;
+    min-height: 100vh;
+  }
+
+  h1 {
+    text-shadow: 2px 2px 6px rgba(0, 0, 0, 0.3);
+  }
+
+  .timer-container {
+    margin-top: 20px;
+    background: rgba(255, 255, 255, 0.2);
+    padding: 25px;
+    border-radius: 15px;
+    box-shadow: 0px 4px 15px rgba(0, 0, 0, 0.2);
+    width: 300px;
+    text-align: center;
+  }
+
+  input {
+    padding: 10px;
+    width: 60%;
+    border: none;
+    border-radius: 8px;
+    text-align: center;
+    margin-bottom: 10px;
+  }
+
+  button {
+    padding: 10px 15px;
+    border: none;
+    border-radius: 8px;
+    background: #fff;
+    color: #0072ff;
+    cursor: pointer;
+    font-weight: bold;
+    transition: 0.3s;
+  }
+
+  button:hover {
+    background: #00c6ff;
+    color: #fff;
+  }
+
+  #countdown {
+    font-size: 2em;
+    margin-top: 15px;
+  }
+
+  .schedule {
+    margin-top: 40px;
+    width: 400px;
+    background: rgba(255, 255, 255, 0.15);
+    border-radius: 15px;
+    overflow: hidden;
+    box-shadow: 0px 4px 20px rgba(0,0,0,0.2);
+  }
+
+  .class-item {
+    padding: 15px;
+    border-bottom: 1px solid rgba(255,255,255,0.2);
+    transition: background 0.4s;
+  }
+
+  .class-item.active {
+    background: rgba(255,255,255,0.4);
+    color: #000;
+    font-weight: bold;
+  }
+
+  .class-item:last-child {
+    border-bottom: none;
+  }
+</style>
+</head>
+<body>
+
+<h1>Countdown Timer & Class Scheduler</h1>
+
+<div class="timer-container">
+  <h2>Countdown Timer</h2>
+  <input type="number" id="seconds" placeholder="Enter seconds">
+  <br>
+  <button onclick="startTimer()">Start</button>
+  <div id="countdown">00</div>
+</div>
+
+<div class="schedule">
+  <h2 style="text-align:center; padding:15px;">Today's Schedule</h2>
+  <div id="classList"></div>
+</div>
+
+<script>
+  // Countdown Timer
+  let timer;
+  function startTimer() {
+    clearInterval(timer);
+    let timeLeft = parseInt(document.getElementById('seconds').value);
+    const display = document.getElementById('countdown');
+
+    if (isNaN(timeLeft) || timeLeft <= 0) {
+      alert("Enter a valid time!");
+      return;
+    }
+
+    display.textContent = timeLeft;
+    timer = setInterval(() => {
+      timeLeft--;
+      display.textContent = timeLeft;
+      if (timeLeft <= 0) {
+        clearInterval(timer);
+        alert("Time's up!");
+      }
+    }, 1000);
+  }
+
+  // Mock Class Schedule
+  const schedule = [
+    { subject: "Mathematics", start: 9, end: 10 },
+    { subject: "Science", start: 10, end: 11 },
+    { subject: "English", start: 11, end: 12 },
+    { subject: "Computer Science", start: 13, end: 14 },
+    { subject: "History", start: 14, end: 15 }
+  ];
+
+  const classList = document.getElementById("classList");
+
+  // Render schedule
+  schedule.forEach(cls => {
+    const div = document.createElement("div");
+    div.classList.add("class-item");
+    div.innerHTML = `<strong>${cls.subject}</strong> — ${cls.start}:00 to ${cls.end}:00`;
+    classList.appendChild(div);
+  });
+
+  // Dynamic Highlighting
+  function updateActiveClass() {
+    const now = new Date();
+    const hour = now.getHours();
+    const items = document.querySelectorAll(".class-item");
+
+    schedule.forEach((cls, index) => {
+      if (hour >= cls.start && hour < cls.end) {
+        items[index].classList.add("active");
+      } else {
+        items[index].classList.remove("active");
+      }
+
+      // Alert when class just starts
+      if (hour === cls.start && now.getMinutes() === 0 && now.getSeconds() === 0) {
+        alert(`Class Started: ${cls.subject}`);
+      }
+    });
+  }
+
+  // Update every second
+  setInterval(updateActiveClass, 1000);
+</script>
+
+</body>
+</html>

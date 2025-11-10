@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Variables, Data Types & ES6+ Features | JS Case Study</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;500;600&display=swap" rel="stylesheet">
+<style>
+  body {
+    font-family: 'Poppins', sans-serif;
+    background: linear-gradient(135deg, #1f4037, #99f2c8);
+    color: #fff;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: start;
+    min-height: 100vh;
+    margin: 0;
+    padding: 40px 20px;
+  }
+
+  h1 {
+    margin-bottom: 10px;
+    text-shadow: 0 2px 8px rgba(0,0,0,0.3);
+  }
+
+  .container {
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: 20px;
+    padding: 25px;
+    max-width: 450px;
+    width: 100%;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.25);
+    backdrop-filter: blur(10px);
+  }
+
+  label {
+    display: block;
+    margin-top: 15px;
+    font-weight: 500;
+  }
+
+  input {
+    width: 100%;
+    padding: 10px;
+    margin-top: 5px;
+    border: none;
+    border-radius: 8px;
+    font-size: 14px;
+  }
+
+  button {
+    margin-top: 20px;
+    width: 100%;
+    background: linear-gradient(135deg, #00f260, #0575e6);
+    border: none;
+    color: white;
+    font-weight: 600;
+    padding: 12px;
+    border-radius: 10px;
+    cursor: pointer;
+    transition: 0.3s;
+  }
+
+  button:hover {
+    transform: scale(1.05);
+  }
+
+  .output {
+    margin-top: 25px;
+    background: rgba(255,255,255,0.15);
+    border-radius: 10px;
+    padding: 15px;
+    font-size: 15px;
+    text-align: left;
+  }
+
+  footer {
+    margin-top: 30px;
+    color: #ddd;
+    font-size: 14px;
+  }
+</style>
+</head>
+<body>
+
+<h1>🧾 Billing Calculator (ES6+ Demo)</h1>
+
+<div class="container">
+  <label for="name">Customer Name:</label>
+  <input type="text" id="name" placeholder="Enter customer name">
+
+  <label for="product">Product Name:</label>
+  <input type="text" id="product" placeholder="Enter product name">
+
+  <label for="price">Price (₹):</label>
+  <input type="number" id="price" placeholder="Enter price">
+
+  <label for="qty">Quantity:</label>
+  <input type="number" id="qty" placeholder="Enter quantity">
+
+  <button onclick="generateBill()">Generate Bill</button>
+
+  <div id="output" class="output"></div>
+</div>
+
+<footer>© 2025 JavaScript| Variables, Data Types & ES6 Features</footer>
+
+<script>
+// ------------------------------
+// Variable Declarations
+// ------------------------------
+var discountRate = 0.1; // using var
+let gstRate = 0.18;     // using let
+const shopName = "SmartMart"; // using const
+
+// ------------------------------
+// Default Parameters + Destructuring
+// ------------------------------
+function calculateTotal(price = 0, qty = 1) {
+  const subtotal = price * qty;
+  const discount = subtotal * discountRate;
+  const gst = (subtotal - discount) * gstRate;
+  const total = subtotal - discount + gst;
+  return { subtotal, discount, gst, total };
+}
+
+// ------------------------------
+// Main Billing Function
+// ------------------------------
+function generateBill() {
+  const name = document.getElementById("name").value || "Customer";
+  const product = document.getElementById("product").value || "Item";
+  const price = parseFloat(document.getElementById("price").value) || 0;
+  const qty = parseInt(document.getElementById("qty").value) || 1;
+
+  // Using destructuring
+  const { subtotal, discount, gst, total } = calculateTotal(price, qty);
+
+  // Using template literals
+  const bill = `
+    <strong>Shop:</strong> ${shopName}<br>
+    <strong>Customer:</strong> ${name}<br>
+    <strong>Product:</strong> ${product}<br>
+    <strong>Price:</strong> ₹${price.toFixed(2)} × ${qty}<br><hr>
+    <strong>Subtotal:</strong> ₹${subtotal.toFixed(2)}<br>
+    <strong>Discount (10%):</strong> -₹${discount.toFixed(2)}<br>
+    <strong>GST (18%):</strong> +₹${gst.toFixed(2)}<br>
+    <strong>Total Payable:</strong> ₹${total.toFixed(2)}<br><hr>
+    <em>Thank you for shopping with ${shopName}!</em>
+  `;
+
+  document.getElementById("output").innerHTML = bill;
+}
+</script>
+
+</body>
+</html>
